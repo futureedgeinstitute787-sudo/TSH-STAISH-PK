@@ -199,8 +199,8 @@ function pages(){
 function chrome_(){
   const s=D.settings.find(x=>x.id==="app")||{};
   document.documentElement.style.setProperty("--c",s.color||"#0f766e");
-  $("#shop").textContent=s.shop||"Commerce Manager"; document.title=s.shop||"Commerce Manager";
-  $("#logo").innerHTML=s.logo?`<img alt="logo" src="${esc(s.logo)}">`:esc((s.shop||"Commerce Manager").slice(0,2).toUpperCase());
+  $("#shop").textContent=s.shop||"TSH STAISH"; document.title=s.shop||"TSH STAISH";
+  $("#logo").innerHTML=s.logo?`<img alt="logo" src="${esc(s.logo)}">`:esc((s.shop||"TSH STAISH").slice(0,2).toUpperCase());
   $("#who").textContent=(me.owner?"Owner: ":"")+me.name;
   $("#nav").innerHTML=pages().map(p=>`<button data-a="go" data-id="${p[0]}" class="${p[0]===page?"on":""}">${p[1]}</button>`).join("")+'<button data-a="logout">Logout</button>';
 }
@@ -264,7 +264,7 @@ const VIEW={
   },
   settings(){
     const s=D.settings.find(x=>x.id==="app")||{};
-    return `<div class="card"><h2>Your brand</h2><div class="form">${field("sn","Shop name","text",s.shop||"Commerce Manager")}${field("sc","Theme color","color",s.color||"#0f766e")}${field("sx","1 Euro in Rs (empty = automatic)","number",s.rate||"")}<div><label>Logo</label><input id="sl" type="file" accept="image/*"></div><button data-a="saveSet">Save</button></div></div>
+    return `<div class="card"><h2>Your brand</h2><div class="form">${field("sn","Shop name","text",s.shop||"TSH STAISH")}${field("sc","Theme color","color",s.color||"#0f766e")}${field("sx","1 Euro in Rs (empty = automatic)","number",s.rate||"")}<div><label>Logo</label><input id="sl" type="file" accept="image/*"></div><button data-a="saveSet">Save</button></div></div>
     ${CLOUD||!me.owner?"":'<div class="card"><h2>Backup</h2><button data-a="backup">⬇ Backup download</button><p style="margin:10px 0 4px">Restore a backup:</p><input id="rf" type="file" accept=".json"><button class="g" data-a="restore" style="margin-top:8px">Restore</button></div>'}`;
   }
 };
@@ -379,7 +379,7 @@ const ACT={
   editUser(id){ editMember=id; render(); scrollTo(0,0); },
   async delUser(id){ if(confirm("Remove this user?")) await DB.del("members",id); },
   async saveSet(){
-    const o={id:"app",shop:val("sn")||"Commerce Manager",color:val("sc"),rate:Number(val("sx"))||0};
+    const o={id:"app",shop:val("sn")||"TSH STAISH",color:val("sc"),rate:Number(val("sx"))||0};
     const f=$("#sl").files[0]; if(f) o.logo=await shrink(f);
     await DB.set("settings",o); document.activeElement.blur(); render(); toast("Saved");
   },
